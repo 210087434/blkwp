@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlkWP — One-Tap WhatsApp Lockdown for Android</title>
+  <meta name="description" content="Open-source Android utility to completely shut down WhatsApp on demand: block network traffic, silence calls, and suppress notifications. Available with local per-app VPN or VPN-free via Shizuku/Root." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <rect x="9" y="10" width="6" height="5" rx="1"/>
+            <path d="M10 10V8a2 2 0 1 1 4 0v2"/>
+          </svg>
+        </span>
+        <span class="brand-name">BlkWP</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#editions">Editions</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#permissions">Permissions</a>
+        <a href="#setup">Setup</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <span class="theme-label">Dark</span>
+        </button>
+        <a class="btn btn-outline btn-sm" href="https://github.com/210087434/blkwp" target="_blank" rel="noopener noreferrer" data-repo-link>GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Open-Source Android Utility • MIT License</p>
+          <h1>Shut down WhatsApp with one tap.</h1>
+          <p class="lead">
+            Put <code>com.whatsapp</code> and <code>com.whatsapp.w4b</code> (or any installed app) into full lockdown.
+            No messages delivered, no incoming calls ringing, no notifications, and no access until you release it.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#editions">Choose an Edition</a>
+            <a class="btn btn-outline" href="#setup">Build or Sideload APK</a>
+          </div>
+
+          <dl class="facts-strip">
+            <div>
+              <dt>Internet Permission</dt>
+              <dd>None (0 bytes uploaded)</dd>
+            </div>
+            <div>
+              <dt>Android Support</dt>
+              <dd>Android 8.0+ (API 26–35)</dd>
+            </div>
+            <div>
+              <dt>Source</dt>
+              <dd>Kotlin + Jetpack Compose</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="phone-stage" aria-label="Interactive Lockdown Preview">
+          <div class="phone-frame">
+            <div class="phone-topbar">
+              <span class="phone-title">BlkWP Control</span>
+              <span id="sim-pill" class="status-pill is-standby">STANDBY</span>
+            </div>
+
+            <div class="phone-card" id="sim-card">
+              <div class="phone-card-head">
+                <strong id="sim-heading">Ready to Lock Down</strong>
+                <span id="sim-sub">WhatsApp &amp; WhatsApp Business armed</span>
+              </div>
+
+              <button id="sim-toggle" class="sim-btn" type="button">
+                LOCK DOWN WHATSAPP
+              </button>
+
+              <div class="sim-metrics">
+                <div>
+                  <span class="metric-val" id="sim-packets">0</span>
+                  <span class="metric-lbl">Packets Dropped</span>
+                </div>
+                <div>
+                  <span class="metric-val" id="sim-calls">0</span>
+                  <span class="metric-lbl">Calls Blocked</span>
+                </div>
+                <div>
+                  <span class="metric-val" id="sim-notifs">0</span>
+                  <span class="metric-lbl">Notifs Wiped</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-rows">
+              <div class="phone-row">
+                <span>WhatsApp (<code>com.whatsapp</code>)</span>
+                <span id="sim-wa-state" class="row-tag">Online</span>
+              </div>
+              <div class="phone-row">
+                <span>Incoming VoIP Calls</span>
+                <span id="sim-call-state" class="row-tag">Allowed</span>
+              </div>
+              <div class="phone-row">
+                <span>Notifications &amp; Launch</span>
+                <span id="sim-ui-state" class="row-tag">Allowed</span>
+              </div>
+            </div>
+
+            <p class="sim-hint">Interactive preview — click the button above to test the lockdown state.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="editions" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Two Editions</p>
+          <h2>Pick the enforcement method that fits your phone.</h2>
+          <p class="section-desc">
+            Both apps are open-source and can be installed side-by-side. Choose <strong>BlkWP Lockdown</strong> for zero-setup network isolation, or <strong>BlkWP Freeze</strong> to keep your VPN slot free.
+          </p>
+        </div>
+
+        <div class="comparison-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>
+                  <span class="edition-name">BlkWP Lockdown</span>
+                  <span class="edition-id">com.blkwp.lockdown</span>
+                </th>
+                <th>
+                  <span class="edition-name">BlkWP Freeze</span>
+                  <span class="edition-id">com.blkwp.novpn</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Uses Android VPN slot</td>
+                <td>Yes (local per-app drop-only TUN)</td>
+                <td><strong>No</strong> (VPN slot stays free)</td>
+              </tr>
+              <tr>
+                <td>Network isolation (no root)</td>
+                <td>Drops 100% of WhatsApp TCP/UDP/VoIP packets</td>
+                <td>Requires Shizuku or Root for network/FCM freeze</td>
+              </tr>
+              <tr>
+                <td>Incoming call handling</td>
+                <td>Drops VoIP media + auto-declines call notification</td>
+                <td>Auto-declines call notification + OS freeze via Shizuku/Root</td>
+              </tr>
+              <tr>
+                <td>OS-level <code>force-stop</code> &amp; <code>suspend</code></td>
+                <td>Optional (Shizuku or Root)</td>
+                <td>Primary engine (Auto: Root &rarr; Shizuku &rarr; Shields)</td>
+              </tr>
+              <tr>
+                <td>Active on power-on</td>
+                <td>Resumes VPN lockdown after reboot</td>
+                <td>Active by default at boot until manually turned off</td>
+              </tr>
+              <tr>
+                <td>Quick Settings Tile</td>
+                <td><code>WP Lockdown</code></td>
+                <td><code>WP Freeze</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Architecture</p>
+          <h2>Four layers that stop messages, calls, and wakeups.</h2>
+        </div>
+
+        <div class="layers-list">
+          <article class="layer-item">
+            <span class="layer-num">01</span>
+            <div class="layer-body">
+              <h3>Per-App Blackhole VPN (<code>LockdownVpnService</code>)</h3>
+              <p>
+                Calls <code>VpnService.Builder.addAllowedApplication(pkg)</code> so only selected apps enter the local TUN interface.
+                All other apps bypass the VPN and keep full internet access.
+              </p>
+            </div>
+          </article>
+
+          <article class="layer-item">
+            <span class="layer-num">02</span>
+            <div class="layer-body">
+              <h3>Call Auto-Decline &amp; Notification Wiper (<code>LockdownNotificationService</code>)</h3>
+              <p>
+                Detects <code>CATEGORY_CALL</code> and <code>voip</code> notifications, invokes the Decline/Reject action intent to stop ringing immediately, and cancels or snoozes ongoing notifications.
+              </p>
+            </div>
+          </article>
+
+          <article class="layer-item">
+            <span class="layer-num">03</span>
+            <div class="layer-body">
+              <h3>Launch &amp; Call Screen Blocker (<code>LockdownAccessibilityService</code>)</h3>
+              <p>
+                Watches window state changes (with <code>canRetrieveWindowContent="false"</code>) and replaces any attempt to open WhatsApp or answer an incoming call screen with a full-screen Lockdown barrier.
+              </p>
+            </div>
+          </article>
+
+          <article class="layer-item">
+            <span class="layer-num">04</span>
+            <div class="layer-body">
+              <h3>Shizuku / Root Deep Freeze (<code>PrivilegedShutdownEngine</code>)</h3>
+              <p>
+                When Shizuku (no root, via Wireless Debugging) or Root (<code>su</code>) is authorized, executes <code>am force-stop</code>, restricts background/notification <code>appops</code>, and runs <code>cmd package suspend</code> to stop Google Play Services FCM wakeups completely.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="permissions" class="section">
+      <div class="container perm-grid">
+        <div>
+          <p class="eyebrow">Privacy &amp; Permissions</p>
+          <h2>Asks first. Zero internet access.</h2>
+          <p class="section-desc">
+            Neither app declares <code>android.permission.INTERNET</code> or <code>QUERY_ALL_PACKAGES</code>. On first open, BlkWP asks for your consent before reading your launcher app list.
+          </p>
+        </div>
+
+        <ul class="perm-list">
+          <li>
+            <strong>Scoped Launcher Query (<code>&lt;queries&gt;</code>)</strong>
+            <span>Reads only launchable app labels and icons to let you pick WhatsApp or other apps.</span>
+          </li>
+          <li>
+            <strong>VPN Consent (<code>BIND_VPN_SERVICE</code>, Lockdown edition only)</strong>
+            <span>Runs locally on-device to drop packets for selected apps; zero external servers.</span>
+          </li>
+          <li>
+            <strong>Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>)</strong>
+            <span>Used solely to cancel notifications and auto-decline VoIP call alerts for locked apps.</span>
+          </li>
+          <li>
+            <strong>Accessibility (<code>BIND_ACCESSIBILITY_SERVICE</code>)</strong>
+            <span><code>canRetrieveWindowContent</code> is <code>false</code>; BlkWP never reads message text or screen contents.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="setup" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Open Source &amp; Build</p>
+          <h2>Build from source or install via ADB.</h2>
+          <p class="section-desc">
+            Requires JDK 17 and Android SDK Platform 35 (<code>minSdk 26</code>, <code>targetSdk 35</code>).
+          </p>
+        </div>
+
+        <div class="code-stack">
+          <div class="code-block">
+            <div class="code-head">
+              <span>Clone &amp; build BlkWP Lockdown (VPN) or BlkWP Freeze (No-VPN)</span>
+              <button class="copy-btn" type="button" data-copy="git clone https://github.com/210087434/blkwp.git&#10;cd blkwp&#10;./gradlew testDebugUnitTest assembleDebug">Copy</button>
+            </div>
+            <pre><code>git clone https://github.com/210087434/blkwp.git
+cd blkwp
+./gradlew testDebugUnitTest assembleDebug</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span>Install debug APK over USB with ADB</span>
+              <button class="copy-btn" type="button" data-copy="adb install -r app/build/outputs/apk/debug/app-debug.apk">Copy</button>
+            </div>
+            <pre><code>adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>BlkWP Open Source</strong>
+        <p>Released under the MIT License. Built with Kotlin and Jetpack Compose.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/210087434/blkwp" target="_blank" rel="noopener noreferrer" data-repo-link>Repository</a>
+        <a href="https://github.com/210087434/blkwp/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        <a href="#permissions">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

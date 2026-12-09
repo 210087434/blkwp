@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">BlkWP Lockdown</string>
+    <string name="tile_label">WP Lockdown</string>
+    <string name="notification_listener_label">BlkWP Notification Suppressor</string>
+    <string name="accessibility_service_label">BlkWP App Launch Blocker</string>
+    <string name="accessibility_service_description">Prevents locked-down apps such as WhatsApp from opening or showing call screens while Lockdown is active. BlkWP does not read screen content.</string>
+</resources>

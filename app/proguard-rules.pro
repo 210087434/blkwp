@@ -1,0 +1,3 @@
+-keep class com.blkwp.lockdown.privilege.LockdownShellUserService { *; }
+-keep class com.blkwp.lockdown.ILockdownShellService { *; }
+-keep class com.blkwp.lockdown.ILockdownShellService$Stub { *; }
